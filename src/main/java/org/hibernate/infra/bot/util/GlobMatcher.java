@@ -1,4 +1,4 @@
-package org.hibernate.infra.bot.util;
+package org.aijava.infra.bot.util;
 
 import java.io.IOException;
 import java.util.ArrayList;

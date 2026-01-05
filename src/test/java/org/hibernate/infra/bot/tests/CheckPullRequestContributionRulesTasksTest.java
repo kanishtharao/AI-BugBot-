@@ -1,4 +1,4 @@
-package org.hibernate.infra.bot.tests;
+package org.aijava.infra.bot.tests;
 
 import static io.quarkiverse.githubapp.testing.GitHubAppTesting.given;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -11,11 +11,11 @@ import static org.mockito.Mockito.when;
 import java.io.IOException;
 import java.util.List;
 
-import org.hibernate.infra.bot.jira.JiraFields;
-import org.hibernate.infra.bot.jira.JiraIssue;
-import org.hibernate.infra.bot.jira.JiraIssues;
-import org.hibernate.infra.bot.jira.JiraRestClient;
-import org.hibernate.infra.bot.jira.JiraSimpleObject;
+import org.aijava.infra.bot.jira.JiraFields;
+import org.aijava.infra.bot.jira.JiraIssue;
+import org.aijava.infra.bot.jira.JiraIssues;
+import org.aijava.infra.bot.jira.JiraRestClient;
+import org.aijava.infra.bot.jira.JiraSimpleObject;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -74,7 +74,7 @@ public class CheckPullRequestContributionRulesTasksTest extends AbstractPullRequ
 		long prId = 585627026L;
 		given()
 				.github( mocks -> {
-					mocks.configFile("hibernate-github-bot.yml")
+					mocks.configFile("ai-java-github-bot.yml")
 							.fromString( """
 									jira:
 									  projectKey: "HSEARCH"
@@ -133,7 +133,7 @@ public class CheckPullRequestContributionRulesTasksTest extends AbstractPullRequ
 									
 
 									 ---
-									 <!-- Hibernate GitHub Bot task list start -->
+									 <!-- AI Java GitHub Bot task list start -->
 									 Please make sure that the following tasks are completed:
 									 - [ ] task1
 									 - [ ] task2
@@ -147,7 +147,7 @@ public class CheckPullRequestContributionRulesTasksTest extends AbstractPullRequ
 									 - [ ] bug task4
 
 
-									 <!-- Hibernate GitHub Bot task list end -->""" );
+									 <!-- AI Java GitHub Bot task list end -->""" );
 					verifyNoMoreInteractions( mocks.ghObjects() );
 				} );
 	}
@@ -158,7 +158,7 @@ public class CheckPullRequestContributionRulesTasksTest extends AbstractPullRequ
 		long prId = 585627026L;
 		given()
 				.github( mocks -> {
-					mocks.configFile("hibernate-github-bot.yml")
+					mocks.configFile("ai-java-github-bot.yml")
 							.fromString( """
 									jira:
 									  projectKey: "HSEARCH"
@@ -219,7 +219,7 @@ public class CheckPullRequestContributionRulesTasksTest extends AbstractPullRequ
 		long prId = 585627026L;
 		given()
 				.github( mocks -> {
-					mocks.configFile("hibernate-github-bot.yml")
+					mocks.configFile("ai-java-github-bot.yml")
 							.fromString( """
 									jira:
 									  projectKey: "HSEARCH"

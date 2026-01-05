@@ -1,191 +1,301 @@
-# Hibernate GitHub Bot
+# AI Java GitHub Bot 🤖
 
-## Powered by
+An intelligent GitHub bot powered by Quarkus that automates pull request reviews, enforces contribution guidelines, and enhances developer workflows for AI Java projects.
 
-This project uses Quarkus, the Supersonic Subatomic Java Framework.
+[![Quarkus](https://img.shields.io/badge/Powered%20by-Quarkus-4695EB?style=flat-square&logo=quarkus)](https://quarkus.io/)
+[![Java](https://img.shields.io/badge/Java-21-orange?style=flat-square&logo=java)](https://openjdk.org/)
 
-If you want to learn more about Quarkus, visit its website: https://quarkus.io/.
+## 🚀 Features
 
-Specifically, most of the GitHub-related features in this bot are powered by
-[the `quarkus-github-app` extension](https://github.com/quarkiverse/quarkus-github-app). 
+### Core Features
 
-## Features
+#### 📋 Pull Request Validation
+Comprehensive checks to ensure pull requests meet quality standards:
+- **Title validation**: Ensures PR titles are descriptive (minimum 2 words, no trailing ellipsis)
+- **JIRA integration**: Validates that commit messages and PR descriptions reference JIRA tickets
+- **Commit message format**: Enforces consistent commit message patterns
+- **License agreement**: Verifies license agreement text is included in PR descriptions
+- **Task completion**: Tracks and validates required tasks are completed before merge
 
-### Pull request checking
+#### 🔗 JIRA Link Management
+- Automatically inserts JIRA issue links into PR descriptions
+- Configurable link limits to prevent clutter
+- Smart detection of existing links to avoid duplicates
 
-This bot checks various contribution rules on pull requests submitted to Hibernate projects on GitHub,
-and notifies the pull request authors of any change they need to work on.
+#### 📊 Develocity Build Scan Integration
+- Automatically extracts and displays build scans from CI/CD pipelines
+- Groups build scans by tags (OS, Java version, backend, etc.)
+- Provides direct links to build failures, tests, and console logs
 
-This includes:
+#### 🏷️ Branch Labeling
+- Automatically adds labels for non-main branch PRs
+- Configurable title prefixes for branch-specific PRs
+- Supports ignore rules for specific users or teams
 
-* Basic formatting of the pull request: at least two words in the title, ...
-* Proper referencing of related JIRA tickets: the ticket key must be mentioned in the PR description.
-* Proper formatting of commits: every commit message must start with the key of a JIRA ticket.
-* Etc.
+### 🆕 New Features
 
-### Jira link insertion
+#### 📏 PR Size Monitoring
+Automatically warns when pull requests exceed recommended size limits:
+- Configurable thresholds for additions/deletions
+- Suggests breaking large PRs into smaller, reviewable chunks
+- Helps maintain code review quality
 
-Optionally, the bot can be configured to automatically add links to JIRA issues in PR descriptions. When this is enabled
-links to JIRA tickets will be appended at the bottom of the PR body.
+#### 🔍 Code Quality Checks
+Detects common code quality issues:
+- **TODO/FIXME detection**: Flags incomplete code marked with TODO or FIXME comments
+- **Code smell detection**: Identifies potential issues in changed files
+- Configurable patterns for custom quality checks
 
-### Develocity build scan extraction
+#### 👥 Auto-Reviewer Assignment
+Intelligent reviewer assignment based on:
+- File path patterns (e.g., assign backend team for backend changes)
+- Code ownership patterns
+- Team-based routing
+- Reduces manual reviewer assignment overhead
 
-Optionally, the bot can be configured to automatically create a GitHub check listing Develocity build scans
-for every commit that has completed checks related to CI (GitHub Actions or Jenkins).
+#### ✍️ Enhanced PR Description Validation
+- Minimum description length requirements
+- Section validation (e.g., requires "What", "Why", "How" sections)
+- Template compliance checking
+- Better guidance for contributors
 
-### License agreement check
+## 📖 Configuration
 
-Optionally, the bot can be configured to check that the pull request body includes the license agreement text from the template. 
+### Quick Start
 
-### Pull request tasks
+1. **Enable the bot** in your repository:
+   - Go to [GitHub App Settings](https://github.com/organizations/ai-java/settings/installations/15390286)
+   - Add your repository under "Repository access"
 
-Optionally, the bot can also add a list of tasks to the pull request as a reminder of the steps to complete before 
-the pull request can be merged. This can be enabled per repository. Once enabled, the list of tasks per 
-issue type should be configured. If the Jira issue type doesn't have a list of tasks configured the default tasks will be used.
-
-## Configuration
-
-### Enabling the bot in a new repository
-
-You will need admin rights in the Hibernate organization.
-
-Go to [the installed application settings](https://github.com/organizations/hibernate/settings/installations/15390286)
-and add your repository under "Repository access".
-
-If you wish to enable the JIRA-related or Develocity-related features as well,
-create the file `.github/hibernate-github-bot.yml` in default branch of your repository,
-with the following content:
+2. **Create configuration file**:
+   Create `.github/ai-java-github-bot.yml` in your repository's default branch:
 
 ```yaml
 ---
+# JIRA Configuration
 jira:
-  projectKey: "HSEARCH" # Change to whatever your project key is
-  insertLinksInPullRequests: true # This is optional and enables automatically adding links to Jira issues found in a PR's commits to its description
-  linkIssuesLimit: 3 # This is optional and allows disabling automatic issue links when more than the specified number of keys are found in a PR's commits (defaults to 3)
-  # To skip JIRA-related checks (pull request title/body includes JIRA issue keys/links etc.),
-  # a list of ignore rules can be configured:
+  projectKey: "PROJECT" # Your JIRA project key
+  insertLinksInPullRequests: true
+  linkIssuesLimit: 3
   ignore:
     - user: dependabot[bot]
-      titlePattern: ".*\\bmaven\\b.*\\bplugin\\b.*" # will ignore build dependency upgrades i.e. maven plugin version upgrades.
-    - user: all-contributors[bot]
-      titlePattern: ".*"
-      # ignore check rule can also be performed against a GH team within an org.
-      # in such case the username is ignored and only team/title are considered:
-    - team:
-        # A team name within the organization: 
-        name: team-name
-        # Organization name, i.e. hibernate
-        organization: org-name
-      titlePattern: ".*"  
-  # To skip commits that contain only irrelevant files for JIRA-related checks (commit includes JIRA issue key),
-  # a list of ignored files rules can be configured:
+      titlePattern: ".*\\bmaven\\b.*\\bplugin\\b.*"
   ignoreFiles:
-     # Ignore a directory recursively
-     - ".github"
-     - "ci"
-     - "build/config"
-     # Ignore a specific file
-     - "Jenkinsfile"
-     # Ignore all paths matching a given pattern
-     - "*/Jenkinsfile"
-     - "*.Jenkinsfile"
+    - ".github"
+    - "ci"
+    - "build/config"
+
+# PR Size Monitoring
+prSize:
+  enabled: true
+  maxAdditions: 1000
+  maxDeletions: 500
+  maxFiles: 50
+  warningThreshold: 0.8 # Warn at 80% of limits
+
+# Code Quality Checks
+codeQuality:
+  enabled: true
+  checkTodos: true
+  checkFixmes: true
+  todoPatterns:
+    - "TODO"
+    - "FIXME"
+    - "XXX"
+  ignorePatterns:
+    - ".*test.*"
+
+# Auto-Reviewer Assignment
+autoReviewers:
+  enabled: true
+  rules:
+    - paths:
+        - "src/main/java/backend/**"
+      reviewers:
+        - "backend-team"
+    - paths:
+        - "src/main/java/frontend/**"
+      reviewers:
+        - "frontend-team"
+      required: 1 # Require at least 1 reviewer from this team
+
+# Develocity Build Scans
 develocity:
   buildScan:
-    # To have the bot create a GitHub check listing Develocity build scans
-    # for every commit that has completed checks related to CI (GitHub Actions or Jenkins)
     addCheck: true
-    # To group tags in a separate column and/or alter/remove some tags,
-    # a list of column rules can be configured:
     tags:
-       - column: "OS"
-         pattern: "Linux"
-       - column: "OS" # Multiple rules can target the same column
-         pattern: "Windows.*"
-         replacement: "Windows"
-       - column: "Java"
-         pattern: "jdk-(.*)"
-         replacement: "$1"
-       - column: "Backend"
-         pattern: "elasticsearch-(.*)"
-         replacement: "es-$1" # Replacement can refer to capture groups
-       - column: "Backend"
-         pattern: "(.*-)?opensearch-(.*)"
-         replacement: "$1os-$2"
-       - column: "Backend"
-         pattern: "lucene"
-       - column: "DB"
-         pattern: "h2|postgres|postgres(ql)?|mysql|mssql|derby|tidb|cockroach(db)?|oracle.*|db2"
-         replacement: "$0"
-       - pattern: "hibernate.search|elasticsearch|opensearch|main|\\d+.\\d+|PR-\\d+"
-         replacement: "" # Just remove these tags
+      - column: "OS"
+        pattern: "Linux"
+      - column: "Java"
+        pattern: "jdk-(.*)"
+        replacement: "$1"
+
+# License Agreement
 licenseAgreement:
-   enabled: true
-   # Optionally provide the pattern to use for extracting the license text from the `PULL_REQUEST_TEMPLATE.md`
-   # Keep in mind that the bot expects that the license text to check is matched by the 1st group:
-   pullRequestTemplatePattern: .+(---.+---).+
-pullRequestTasks:
-   # Make the bot add list of tasks to the pull requests and enable the check that makes sure all tasks are completed:
-   enabled: true
-   # Tasks for a particular issue type, with `default` being a "unique" category:
-   tasks:
-      # List of tasks for commits without a Jira ID 
-      # or for those with Jira ID but that don't have a specific configuration for a corresponding issue type:
-      default:
-         - task1
-         - task2
-      # Tasks specific to the bug issue type:
-      bug:
-         - bug task1
-         - bug task2
-      # Tasks specific to the improvement issue type:
-      improvement:
-         - improvement task1
-branches:
-  # Make the bot add a label with the name of base ref when a pull requests target a non-main branch.
   enabled: true
-  # Prefix is only added when a prefix format is passed. Must contain a single %s that will be replaced with the base ref 
+  pullRequestTemplatePattern: .+(---.+---).+
+
+# Pull Request Tasks
+pullRequestTasks:
+  enabled: true
+  tasks:
+    default:
+      - Verify tests pass
+      - Update documentation
+      - Check code style
+    bug:
+      - Reproduce the issue
+      - Add regression test
+    improvement:
+      - Update changelog
+
+# Branch Labeling
+branches:
+  enabled: true
   titlePrefix: "[%s]"
-  # Label is only added when a label format is passed. Must contain a single %s that will be replaced with the base ref
   label: "branch-%s"
-  ignore:
-    # as other config sections, supports ignore rules
 ```
 
-### Altering the infrastructure
+### Configuration Reference
 
-This should only be needed very rarely, so think twice before trying this.
+#### PR Size Configuration
+```yaml
+prSize:
+  enabled: true                    # Enable PR size checking
+  maxAdditions: 1000              # Maximum lines added
+  maxDeletions: 500                # Maximum lines deleted
+  maxFiles: 50                     # Maximum files changed
+  warningThreshold: 0.8           # Warning at 80% of limits
+  ignore:                         # Ignore rules (same format as other sections)
+    - user: dependabot[bot]
+```
 
-You will need admin rights in the Hibernate organization and access to the OpenShift cluster.
+#### Code Quality Configuration
+```yaml
+codeQuality:
+  enabled: true                    # Enable code quality checks
+  checkTodos: true                 # Check for TODO comments
+  checkFixmes: true                # Check for FIXME comments
+  todoPatterns:                    # Custom patterns to detect
+    - "TODO"
+    - "FIXME"
+    - "HACK"
+  ignorePatterns:                  # Files/patterns to ignore
+    - ".*test.*"
+    - ".*Test.java"
+```
 
-The infrastructure configuration can be found [here](src/main/resources/application.properties) under "#Deployment configuration".
+#### Auto-Reviewer Configuration
+```yaml
+autoReviewers:
+  enabled: true                    # Enable auto-reviewer assignment
+  rules:
+    - paths:                       # File path patterns (glob)
+        - "src/main/java/api/**"
+      reviewers:                   # List of reviewers or teams
+        - "api-team"
+        - "@backend-leads"
+      required: 1                  # Minimum required reviewers
+      notify: true                 # Notify reviewers via mention
+```
 
-The GitHub registration of this bot can be found [here](https://github.com/organizations/hibernate/settings/apps/hibernate-github-bot).
+## 🛠️ Development
 
-## Development and testing
+### Prerequisites
+- Java 21+
+- Maven 3.9+
+- GitHub App credentials
 
-Always test your changes locally before pushing them.
+### Local Development
 
-You can run the bot locally by:
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/ai-java/ai-java-github-bot.git
+   cd ai-java-github-bot
+   ```
 
-1. Registering a test instance of the GitHub application on a fake, "playground" repository
-   [as explained here](https://quarkiverse.github.io/quarkiverse-docs/quarkus-github-app/dev/register-github-app.html).
-2. Adding an `.env` file at the root of the repository,
-   [as explained here](https://quarkiverse.github.io/quarkiverse-docs/quarkus-github-app/dev/create-github-app.html#_initialize_the_configuration).   
-3. Running `./mvnw quarkus:dev`.
+2. **Set up GitHub App**:
+   - Register a test GitHub App on a playground repository
+   - Follow the [quarkus-github-app guide](https://quarkiverse.github.io/quarkiverse-docs/quarkus-github-app/dev/register-github-app.html)
 
-## Deployment
+3. **Configure environment**:
+   - Create `.env` file at the root with your GitHub App credentials
+   - See [configuration guide](https://quarkiverse.github.io/quarkiverse-docs/quarkus-github-app/dev/create-github-app.html#_initialize_the_configuration)
 
-### Current process
+4. **Run locally**:
+   ```bash
+   ./mvnw quarkus:dev
+   ```
 
-Just push to the `main` branch.
+### Testing
 
-The `main` branch is automatically deployed in production through
-[this GitHub action](.github/workflows/deploy.yml). The app is pushed to an OpenShift cluster.
+Run tests with:
+```bash
+./mvnw test
+```
 
-Maintainers can review the application, check the current health and update configuration/secrets on the OpenShift console.
+Run specific test:
+```bash
+./mvnw test -Dtest=CheckPullRequestContributionRulesTest
+```
 
-Link to the console: https://console-openshift-console.apps.ospo-osci.z3b1.p1.openshiftapps.com/k8s/cluster/projects/prod-hibernate-infra
+## 🚢 Deployment
 
-### Setting it up
+### Automatic Deployment
 
-TODO: document this someday... See https://github.com/quarkusio/search.quarkus.io/blob/main/README.adoc#setting-it-up
+The bot is automatically deployed when changes are pushed to the `main` branch via GitHub Actions.
+
+### Manual Deployment
+
+1. Build the application:
+   ```bash
+   ./mvnw clean package
+   ```
+
+2. Deploy to OpenShift:
+   ```bash
+   ./mvnw clean package -Dquarkus.kubernetes.deploy=true
+   ```
+
+### Infrastructure
+
+- **OpenShift Console**: [Production Console](https://console-openshift-console.apps.ospo-osci.z3b1.p1.openshiftapps.com/k8s/cluster/projects/prod-ai-java-infra)
+- **GitHub App**: [App Settings](https://github.com/organizations/ai-java/settings/apps/ai-java-github-bot)
+- **Configuration**: See `src/main/resources/application.properties`
+
+## 📚 Architecture
+
+### Technology Stack
+- **Framework**: [Quarkus](https://quarkus.io/) - Supersonic Subatomic Java
+- **GitHub Integration**: [quarkus-github-app](https://github.com/quarkiverse/quarkus-github-app)
+- **Build Tool**: Maven
+- **Runtime**: Java 21
+
+### Key Components
+- **Pull Request Checks**: `CheckPullRequestContributionRules`
+- **JIRA Integration**: `EditPullRequestBodyAddIssueLinks`
+- **Task Management**: `EditPullRequestBodyAddTaskList`
+- **Build Scans**: `ExtractDevelocityBuildScans`
+- **Branch Labeling**: `EditPullRequestAddBranchTagLabel`
+
+## 🤝 Contributing
+
+Contributions are welcome! Please ensure:
+1. Your PR follows the contribution guidelines
+2. All tests pass
+3. Code is properly formatted
+4. Documentation is updated
+
+## 📝 License
+
+See [LICENSE.txt](LICENSE.txt) for details.
+
+## 🔗 Links
+
+- [Quarkus Documentation](https://quarkus.io/)
+- [quarkus-github-app Documentation](https://github.com/quarkiverse/quarkus-github-app)
+- [GitHub App Development Guide](https://quarkiverse.github.io/quarkiverse-docs/quarkus-github-app/dev/)
+
+---
+
+**Made with ❤️ for the AI Java community**

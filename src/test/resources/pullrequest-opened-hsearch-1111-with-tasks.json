@@ -33,7 +33,7 @@
       "type": "User",
       "site_admin": false
     },
-    "body": "\n\n\n ---\n <!-- Hibernate GitHub Bot task list start -->\nPlease make sure that the following tasks are completed:\nTasks specific to HSEARCH-1111 (bug):\n- [ ] bug task1\n- [ ] bug task2\n- [ ] bug task3\n- [ ] bug task4\n\n <!-- Hibernate GitHub Bot task list end -->",
+    "body": "\n\n\n ---\n <!-- AI Java GitHub Bot task list start -->\nPlease make sure that the following tasks are completed:\nTasks specific to HSEARCH-1111 (bug):\n- [ ] bug task1\n- [ ] bug task2\n- [ ] bug task3\n- [ ] bug task4\n\n <!-- AI Java GitHub Bot task list end -->",
     "created_at": "2021-03-05T13:52:31Z",
     "updated_at": "2021-03-05T13:52:31Z",
     "closed_at": null,

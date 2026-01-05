@@ -1,4 +1,4 @@
-package org.hibernate.infra.bot.tests;
+package org.aijava.infra.bot.tests;
 
 import static io.quarkiverse.githubapp.testing.GitHubAppTesting.given;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -42,7 +42,7 @@ public class CheckPullRequestContributionRulesTitleTest extends AbstractPullRequ
 		long prId = 585627026L;
 		given()
 				.github( mocks -> {
-					mocks.configFile("hibernate-github-bot.yml")
+					mocks.configFile("ai-java-github-bot.yml")
 							.fromString( """
 									jira:
 									  projectKey: "HSEARCH"

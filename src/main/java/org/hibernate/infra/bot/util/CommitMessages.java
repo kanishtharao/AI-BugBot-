@@ -1,4 +1,4 @@
-package org.hibernate.infra.bot.util;
+package org.aijava.infra.bot.util;
 
 import java.util.ArrayList;
 import java.util.List;

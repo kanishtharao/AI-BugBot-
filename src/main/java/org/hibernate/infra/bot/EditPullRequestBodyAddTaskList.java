@@ -1,4 +1,4 @@
-package org.hibernate.infra.bot;
+package org.aijava.infra.bot;
 
 import java.io.IOException;
 import java.util.HashSet;
@@ -8,13 +8,13 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.regex.Pattern;
 
-import org.hibernate.infra.bot.config.DeploymentConfig;
-import org.hibernate.infra.bot.config.RepositoryConfig;
-import org.hibernate.infra.bot.jira.JiraIssue;
-import org.hibernate.infra.bot.jira.JiraIssues;
-import org.hibernate.infra.bot.jira.JiraRestClient;
-import org.hibernate.infra.bot.util.CommitMessages;
-import org.hibernate.infra.bot.util.Patterns;
+import org.aijava.infra.bot.config.DeploymentConfig;
+import org.aijava.infra.bot.config.RepositoryConfig;
+import org.aijava.infra.bot.jira.JiraIssue;
+import org.aijava.infra.bot.jira.JiraIssues;
+import org.aijava.infra.bot.jira.JiraRestClient;
+import org.aijava.infra.bot.util.CommitMessages;
+import org.aijava.infra.bot.util.Patterns;
 
 import org.jboss.logging.Logger;
 
@@ -32,9 +32,9 @@ import org.kohsuke.github.GHUser;
 public class EditPullRequestBodyAddTaskList {
 	private static final Logger LOG = Logger.getLogger( EditPullRequestBodyAddTaskList.class );
 
-	private static final String START_MARKER = "<!-- Hibernate GitHub Bot task list start -->";
+	private static final String START_MARKER = "<!-- AI Java GitHub Bot task list start -->";
 
-	private static final String END_MARKER = "<!-- Hibernate GitHub Bot task list end -->";
+	private static final String END_MARKER = "<!-- AI Java GitHub Bot task list end -->";
 
 	@Inject
 	DeploymentConfig deploymentConfig;
@@ -44,7 +44,7 @@ public class EditPullRequestBodyAddTaskList {
 	void pullRequestChanged(
 			@PullRequest.Opened @PullRequest.Reopened @PullRequest.Edited @PullRequest.Synchronize
 			GHEventPayload.PullRequest payload,
-			@ConfigFile("hibernate-github-bot.yml") RepositoryConfig repositoryConfig
+			@ConfigFile("ai-java-github-bot.yml") RepositoryConfig repositoryConfig
 	) throws IOException {
 		addUpdateTaskList( payload.getRepository(), repositoryConfig, payload.getPullRequest() );
 	}

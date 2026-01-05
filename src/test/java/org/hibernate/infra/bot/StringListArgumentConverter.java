@@ -1,4 +1,4 @@
-package org.hibernate.infra.bot;
+package org.aijava.infra.bot;
 
 import java.util.Arrays;
 import java.util.Collections;

@@ -1,4 +1,4 @@
-package org.hibernate.infra.bot;
+package org.aijava.infra.bot;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -10,15 +10,15 @@ import java.util.regex.Pattern;
 
 import jakarta.inject.Inject;
 
-import org.hibernate.infra.bot.prcheck.PullRequestCheck;
-import org.hibernate.infra.bot.prcheck.PullRequestCheckRunContext;
-import org.hibernate.infra.bot.prcheck.PullRequestCheckRunOutput;
-import org.hibernate.infra.bot.prcheck.PullRequestCheckRunRule;
-import org.hibernate.infra.bot.config.DeploymentConfig;
-import org.hibernate.infra.bot.config.RepositoryConfig;
-import org.hibernate.infra.bot.util.CommitMessages;
-import org.hibernate.infra.bot.util.GlobMatcher;
-import org.hibernate.infra.bot.util.Patterns;
+import org.aijava.infra.bot.prcheck.PullRequestCheck;
+import org.aijava.infra.bot.prcheck.PullRequestCheckRunContext;
+import org.aijava.infra.bot.prcheck.PullRequestCheckRunOutput;
+import org.aijava.infra.bot.prcheck.PullRequestCheckRunRule;
+import org.aijava.infra.bot.config.DeploymentConfig;
+import org.aijava.infra.bot.config.RepositoryConfig;
+import org.aijava.infra.bot.util.CommitMessages;
+import org.aijava.infra.bot.util.GlobMatcher;
+import org.aijava.infra.bot.util.Patterns;
 
 import org.jboss.logging.Logger;
 
@@ -59,14 +59,14 @@ public class CheckPullRequestContributionRules {
 	void pullRequestChanged(
 			@PullRequest.Opened @PullRequest.Reopened @PullRequest.Edited @PullRequest.Synchronize
 			GHEventPayload.PullRequest payload,
-			@ConfigFile("hibernate-github-bot.yml") RepositoryConfig repositoryConfig,
+			@ConfigFile("ai-java-github-bot.yml") RepositoryConfig repositoryConfig,
 			@ConfigFile("PULL_REQUEST_TEMPLATE.md") String pullRequestTemplate,
 			GitHub gitHub) throws IOException {
 		checkPullRequestContributionRules( payload.getRepository(), gitHub, repositoryConfig, pullRequestTemplate, payload.getPullRequest() );
 	}
 
 	void checkRunRequested(@CheckRun.Rerequested GHEventPayload.CheckRun payload,
-			@ConfigFile("hibernate-github-bot.yml") RepositoryConfig repositoryConfig,
+			@ConfigFile("ai-java-github-bot.yml") RepositoryConfig repositoryConfig,
 			@ConfigFile("PULL_REQUEST_TEMPLATE.md") String pullRequestTemplate,
 			GitHub gitHub) throws IOException {
 		for ( GHPullRequest pullRequest : payload.getCheckRun().getPullRequests() ) {
@@ -75,7 +75,7 @@ public class CheckPullRequestContributionRules {
 	}
 
 	void checkSuiteRequested(@CheckSuite.Requested @CheckSuite.Rerequested GHEventPayload.CheckSuite payload,
-			@ConfigFile("hibernate-github-bot.yml") RepositoryConfig repositoryConfig,
+			@ConfigFile("ai-java-github-bot.yml") RepositoryConfig repositoryConfig,
 			@ConfigFile("PULL_REQUEST_TEMPLATE.md") String pullRequestTemplate,
 			GitHub gitHub) throws IOException {
 		for ( GHPullRequest pullRequest : payload.getCheckSuite().getPullRequests() ) {

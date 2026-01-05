@@ -1,4 +1,4 @@
-package org.hibernate.infra.bot.develocity;
+package org.aijava.infra.bot.develocity;
 
 import java.net.URI;
 import java.util.Comparator;

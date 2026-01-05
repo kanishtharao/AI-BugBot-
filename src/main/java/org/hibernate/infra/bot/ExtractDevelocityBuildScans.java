@@ -1,4 +1,4 @@
-package org.hibernate.infra.bot;
+package org.aijava.infra.bot;
 
 import java.io.IOException;
 import java.net.URI;
@@ -11,12 +11,12 @@ import java.util.stream.Collectors;
 
 import jakarta.inject.Inject;
 
-import org.hibernate.infra.bot.config.DeploymentConfig;
-import org.hibernate.infra.bot.config.RepositoryConfig;
-import org.hibernate.infra.bot.develocity.DevelocityCIBuildScan;
-import org.hibernate.infra.bot.develocity.DevelocityReportFormatter;
-import org.hibernate.infra.bot.util.GitHubActionsRunId;
-import org.hibernate.infra.bot.util.JenkinsRunId;
+import org.aijava.infra.bot.config.DeploymentConfig;
+import org.aijava.infra.bot.config.RepositoryConfig;
+import org.aijava.infra.bot.develocity.DevelocityCIBuildScan;
+import org.aijava.infra.bot.develocity.DevelocityReportFormatter;
+import org.aijava.infra.bot.util.GitHubActionsRunId;
+import org.aijava.infra.bot.util.JenkinsRunId;
 
 import com.gradle.develocity.api.BuildsApi;
 import com.gradle.develocity.model.Build;
@@ -49,7 +49,7 @@ public class ExtractDevelocityBuildScans {
 	DevelocityReportFormatter reportFormatter;
 
 	void checkRunRerequested(@CheckRun.Rerequested GHEventPayload.CheckRun payload,
-			@ConfigFile("hibernate-github-bot.yml") RepositoryConfig repositoryConfig) {
+			@ConfigFile("ai-java-github-bot.yml") RepositoryConfig repositoryConfig) {
 		var repository = payload.getRepository();
 		var checkRun = payload.getCheckRun();
 		if ( !DEVELOCITY_CHECK_RUN_NAME.equals( checkRun.getName() ) ) {
@@ -60,7 +60,7 @@ public class ExtractDevelocityBuildScans {
 	}
 
 	void checkRunCompleted(@CheckRun.Completed GHEventPayload.CheckRun payload,
-			@ConfigFile("hibernate-github-bot.yml") RepositoryConfig repositoryConfig) {
+			@ConfigFile("ai-java-github-bot.yml") RepositoryConfig repositoryConfig) {
 		if ( repositoryConfig == null
 				|| repositoryConfig.develocity == null
 				|| repositoryConfig.develocity.buildScan == null ) {

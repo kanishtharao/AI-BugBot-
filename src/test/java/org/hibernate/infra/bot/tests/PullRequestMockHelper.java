@@ -1,4 +1,4 @@
-package org.hibernate.infra.bot.tests;
+package org.aijava.infra.bot.tests;
 
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;

@@ -1,4 +1,4 @@
-package org.hibernate.infra.bot;
+package org.aijava.infra.bot;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -8,9 +8,9 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.Set;
 
-import org.hibernate.infra.bot.config.DeploymentConfig;
-import org.hibernate.infra.bot.config.RepositoryConfig;
-import org.hibernate.infra.bot.util.CommitMessages;
+import org.aijava.infra.bot.config.DeploymentConfig;
+import org.aijava.infra.bot.config.RepositoryConfig;
+import org.aijava.infra.bot.util.CommitMessages;
 
 import org.jboss.logging.Logger;
 
@@ -29,9 +29,9 @@ import org.kohsuke.github.GHRepository;
 public class EditPullRequestBodyAddIssueLinks {
 	private static final Logger LOG = Logger.getLogger( EditPullRequestBodyAddIssueLinks.class );
 
-	private static final String START_MARKER = "<!-- Hibernate GitHub Bot issue links start -->";
+	private static final String START_MARKER = "<!-- AI Java GitHub Bot issue links start -->";
 
-	private static final String END_MARKER = "<!-- Hibernate GitHub Bot issue links end -->";
+	private static final String END_MARKER = "<!-- AI Java GitHub Bot issue links end -->";
 
 	private static final String EDITOR_WARNING = "<!-- THIS SECTION IS AUTOMATICALLY GENERATED, ANY MANUAL CHANGES WILL BE LOST -->\n";
 
@@ -43,7 +43,7 @@ public class EditPullRequestBodyAddIssueLinks {
 	void pullRequestChanged(
 			@PullRequest.Opened @PullRequest.Reopened @PullRequest.Edited @PullRequest.Synchronize
 			GHEventPayload.PullRequest payload,
-			@ConfigFile( "hibernate-github-bot.yml" ) RepositoryConfig repositoryConfig) throws IOException {
+			@ConfigFile( "ai-java-github-bot.yml" ) RepositoryConfig repositoryConfig) throws IOException {
 		editPullRequestBodyAddIssueLinks( payload.getRepository(), repositoryConfig, payload.getPullRequest() );
 	}
 

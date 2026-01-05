@@ -1,4 +1,4 @@
-package org.hibernate.infra.bot.develocity;
+package org.aijava.infra.bot.develocity;
 
 import java.net.URI;
 import java.time.Clock;
@@ -17,8 +17,8 @@ import java.util.stream.Collectors;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.ws.rs.core.UriBuilder;
 
-import org.hibernate.infra.bot.config.DeploymentConfig;
-import org.hibernate.infra.bot.config.RepositoryConfig;
+import org.aijava.infra.bot.config.DeploymentConfig;
+import org.aijava.infra.bot.config.RepositoryConfig;
 
 import io.quarkus.arc.Arc;
 import io.quarkus.qute.CheckedTemplate;

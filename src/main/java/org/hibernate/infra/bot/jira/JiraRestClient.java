@@ -1,4 +1,4 @@
-package org.hibernate.infra.bot.jira;
+package org.aijava.infra.bot.jira;
 
 import io.quarkus.rest.client.reactive.ClientBasicAuth;
 import jakarta.ws.rs.GET;

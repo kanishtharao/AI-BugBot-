@@ -1,4 +1,4 @@
-package org.hibernate.infra.bot.config;
+package org.aijava.infra.bot.config;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -8,7 +8,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.regex.Pattern;
 
-import org.hibernate.infra.bot.util.Patterns;
+import org.aijava.infra.bot.util.Patterns;
 
 public class RepositoryConfig {
 

@@ -1,12 +1,12 @@
-package org.hibernate.infra.bot;
+package org.aijava.infra.bot;
 
 import java.io.IOException;
 import java.util.List;
 import java.util.Locale;
 import java.util.Random;
 
-import org.hibernate.infra.bot.config.DeploymentConfig;
-import org.hibernate.infra.bot.config.RepositoryConfig;
+import org.aijava.infra.bot.config.DeploymentConfig;
+import org.aijava.infra.bot.config.RepositoryConfig;
 
 import org.jboss.logging.Logger;
 
@@ -30,7 +30,7 @@ public class EditPullRequestAddBranchTagLabel {
 	void pullRequestChanged(
 			@PullRequest.Opened @PullRequest.Reopened @PullRequest.Edited @PullRequest.Synchronize
 			GHEventPayload.PullRequest payload,
-			@ConfigFile("hibernate-github-bot.yml") RepositoryConfig repositoryConfig
+			@ConfigFile("ai-java-github-bot.yml") RepositoryConfig repositoryConfig
 	) throws IOException {
 		addTagOrLabel( payload.getRepository(), repositoryConfig, payload.getPullRequest() );
 	}

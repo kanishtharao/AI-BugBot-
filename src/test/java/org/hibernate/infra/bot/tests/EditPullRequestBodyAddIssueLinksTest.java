@@ -1,4 +1,4 @@
-package org.hibernate.infra.bot.tests;
+package org.aijava.infra.bot.tests;
 
 import java.io.IOException;
 
@@ -31,7 +31,7 @@ public class EditPullRequestBodyAddIssueLinksTest extends AbstractPullRequestTes
 		long prId = 585627026L;
 		given()
 				.github( mocks -> {
-					mocks.configFile("hibernate-github-bot.yml")
+					mocks.configFile("ai-java-github-bot.yml")
 							.fromString( """
 									jira:
 									  projectKey: "HSEARCH"
@@ -61,11 +61,11 @@ public class EditPullRequestBodyAddIssueLinksTest extends AbstractPullRequestTes
 							.isEqualTo( """
 									Original pull request body
 									
-									<!-- Hibernate GitHub Bot issue links start -->
+									<!-- AI Java GitHub Bot issue links start -->
 									<!-- THIS SECTION IS AUTOMATICALLY GENERATED, ANY MANUAL CHANGES WILL BE LOST -->
 									https://hibernate.atlassian.net/browse/HSEARCH-1111
 									https://hibernate.atlassian.net/browse/HSEARCH-1112
-									<!-- Hibernate GitHub Bot issue links end -->""" );
+									<!-- AI Java GitHub Bot issue links end -->""" );
 				} );
 	}
 
@@ -75,7 +75,7 @@ public class EditPullRequestBodyAddIssueLinksTest extends AbstractPullRequestTes
 		long prId = 585627026L;
 		given()
 				.github( mocks -> {
-					mocks.configFile("hibernate-github-bot.yml")
+					mocks.configFile("ai-java-github-bot.yml")
 							.fromString( """
 									jira:
 									  projectKey: "HSEARCH"
@@ -104,11 +104,11 @@ public class EditPullRequestBodyAddIssueLinksTest extends AbstractPullRequestTes
 							.isEqualTo( """
 									Original pull request body
 									
-									<!-- Hibernate GitHub Bot issue links start -->
+									<!-- AI Java GitHub Bot issue links start -->
 									<!-- THIS SECTION IS AUTOMATICALLY GENERATED, ANY MANUAL CHANGES WILL BE LOST -->
 									https://hibernate.atlassian.net/browse/HSEARCH-1111
 									https://hibernate.atlassian.net/browse/HSEARCH-1112
-									<!-- Hibernate GitHub Bot issue links end -->""" );
+									<!-- AI Java GitHub Bot issue links end -->""" );
 				} );
 	}
 
@@ -118,7 +118,7 @@ public class EditPullRequestBodyAddIssueLinksTest extends AbstractPullRequestTes
 		long prId = 585627026L;
 		given()
 				.github( mocks -> {
-					mocks.configFile("hibernate-github-bot.yml")
+					mocks.configFile("ai-java-github-bot.yml")
 							.fromString( """
 									jira:
 									  projectKey: "HSEARCH"
@@ -146,11 +146,11 @@ public class EditPullRequestBodyAddIssueLinksTest extends AbstractPullRequestTes
 					verify( prMock ).setBody( messageCaptor.capture() );
 					assertThat( messageCaptor.getValue() )
 							.isEqualTo( """
-									<!-- Hibernate GitHub Bot issue links start -->
+									<!-- AI Java GitHub Bot issue links start -->
 									<!-- THIS SECTION IS AUTOMATICALLY GENERATED, ANY MANUAL CHANGES WILL BE LOST -->
 									https://hibernate.atlassian.net/browse/HSEARCH-1111
 									https://hibernate.atlassian.net/browse/HSEARCH-1112
-									<!-- Hibernate GitHub Bot issue links end -->""" );
+									<!-- AI Java GitHub Bot issue links end -->""" );
 				} );
 	}
 
@@ -160,7 +160,7 @@ public class EditPullRequestBodyAddIssueLinksTest extends AbstractPullRequestTes
 		long prId = 585627026L;
 		given()
 				.github( mocks -> {
-					mocks.configFile("hibernate-github-bot.yml")
+					mocks.configFile("ai-java-github-bot.yml")
 							.fromString( """
 									jira:
 									  projectKey: "HSEARCH"
@@ -192,11 +192,11 @@ public class EditPullRequestBodyAddIssueLinksTest extends AbstractPullRequestTes
 									
 									After links section
 
-									<!-- Hibernate GitHub Bot issue links start -->
+									<!-- AI Java GitHub Bot issue links start -->
 									<!-- THIS SECTION IS AUTOMATICALLY GENERATED, ANY MANUAL CHANGES WILL BE LOST -->
 									https://hibernate.atlassian.net/browse/HSEARCH-1111
 									https://hibernate.atlassian.net/browse/HSEARCH-1112
-									<!-- Hibernate GitHub Bot issue links end -->""" );
+									<!-- AI Java GitHub Bot issue links end -->""" );
 				} );
 	}
 
@@ -206,7 +206,7 @@ public class EditPullRequestBodyAddIssueLinksTest extends AbstractPullRequestTes
 		long prId = 585627026L;
 		given()
 				.github( mocks -> {
-					mocks.configFile("hibernate-github-bot.yml")
+					mocks.configFile("ai-java-github-bot.yml")
 							.fromString( """
 									jira:
 									  projectKey: "HSEARCH"
@@ -241,7 +241,7 @@ public class EditPullRequestBodyAddIssueLinksTest extends AbstractPullRequestTes
 		long prId = 585627026L;
 		given()
 				.github( mocks -> {
-					mocks.configFile("hibernate-github-bot.yml")
+					mocks.configFile("ai-java-github-bot.yml")
 							.fromString( """
 									jira:
 									  projectKey: "HSEARCH"

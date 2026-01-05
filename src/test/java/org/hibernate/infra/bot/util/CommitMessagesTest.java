@@ -1,11 +1,11 @@
-package org.hibernate.infra.bot.util;
+package org.aijava.infra.bot.util;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.List;
 import java.util.regex.Pattern;
 
-import org.hibernate.infra.bot.StringListArgumentConverter;
+import org.aijava.infra.bot.StringListArgumentConverter;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.converter.ConvertWith;

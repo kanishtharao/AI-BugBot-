@@ -1,7 +1,7 @@
-package org.hibernate.infra.bot.prcheck;
+package org.aijava.infra.bot.prcheck;
 
-import org.hibernate.infra.bot.config.DeploymentConfig;
-import org.hibernate.infra.bot.config.RepositoryConfig;
+import org.aijava.infra.bot.config.DeploymentConfig;
+import org.aijava.infra.bot.config.RepositoryConfig;
 
 import org.kohsuke.github.GHPullRequest;
 import org.kohsuke.github.GHRepository;

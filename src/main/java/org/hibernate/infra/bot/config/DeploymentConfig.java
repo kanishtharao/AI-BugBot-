@@ -1,4 +1,4 @@
-package org.hibernate.infra.bot.config;
+package org.aijava.infra.bot.config;
 
 import java.net.URI;
 import java.util.Optional;

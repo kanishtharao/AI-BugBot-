@@ -1,4 +1,4 @@
-package org.hibernate.infra.bot.jira;
+package org.aijava.infra.bot.jira;
 
 import java.util.HashMap;
 import java.util.Map;

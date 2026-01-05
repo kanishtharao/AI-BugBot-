@@ -1,4 +1,4 @@
-package org.hibernate.infra.bot.prcheck;
+package org.aijava.infra.bot.prcheck;
 
 import java.io.IOException;
 

@@ -1,9 +1,9 @@
-package org.hibernate.infra.bot.tests;
+package org.aijava.infra.bot.tests;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import org.hibernate.infra.bot.CheckPullRequestContributionRules;
-import org.hibernate.infra.bot.EditPullRequestBodyAddIssueLinks;
+import org.aijava.infra.bot.CheckPullRequestContributionRules;
+import org.aijava.infra.bot.EditPullRequestBodyAddIssueLinks;
 
 import org.junit.jupiter.api.Test;
 

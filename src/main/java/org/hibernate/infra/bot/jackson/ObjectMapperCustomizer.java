@@ -1,4 +1,4 @@
-package org.hibernate.infra.bot.jackson;
+package org.aijava.infra.bot.jackson;
 
 import java.util.List;
 

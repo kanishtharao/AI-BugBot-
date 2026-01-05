@@ -3,26 +3,26 @@
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <modelVersion>4.0.0</modelVersion>
   <groupId>org.acme</groupId>
-  <artifactId>hibernate-github-bot</artifactId>
+  <artifactId>ai-java-github-bot</artifactId>
   <version>${revision}</version>
 
-  <name>Hibernate GitHub Bot</name>
-  <url>https://github.com/hibernate/hibernate-github-bot</url>
+  <name>AI Java GitHub Bot</name>
+  <url>https://github.com/ai-java/ai-java-github-bot</url>
   <inceptionYear>2021</inceptionYear>
 
   <organization>
-    <name>Hibernate</name>
-    <url>http://www.hibernate.org</url>
+    <name>AI Java</name>
+    <url>https://github.com/ai-java</url>
   </organization>
 
   <issueManagement>
     <system>GitHub</system>
-    <url>https://github.com/hibernate/hibernate-github-bot/issues</url>
+    <url>https://github.com/ai-java/ai-java-github-bot/issues</url>
   </issueManagement>
   <scm>
-    <connection>scm:git:git@github.com:hibernate/hibernate-github-bot.git</connection>
-    <developerConnection>scm:git:git@github.com:hibernate/hibernate-github-bot.git</developerConnection>
-    <url>https://github.com/hibernate/hibernate-github-bot</url>
+    <connection>scm:git:git@github.com:ai-java/ai-java-github-bot.git</connection>
+    <developerConnection>scm:git:git@github.com:ai-java/ai-java-github-bot.git</developerConnection>
+    <url>https://github.com/ai-java/ai-java-github-bot</url>
     <tag>HEAD</tag>
   </scm>
 

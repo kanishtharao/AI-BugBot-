@@ -6,7 +6,7 @@
  *  * See the lgpl.txt file in the root directory or <http://www.gnu.org/licenses/lgpl-2.1.html>.
  *
  */
-package org.hibernate.infra.bot.develocity;
+package org.aijava.infra.bot.develocity;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -20,8 +20,8 @@ import java.util.Optional;
 
 import jakarta.inject.Inject;
 
-import org.hibernate.infra.bot.config.RepositoryConfig;
-import org.hibernate.infra.bot.util.Patterns;
+import org.aijava.infra.bot.config.RepositoryConfig;
+import org.aijava.infra.bot.util.Patterns;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
